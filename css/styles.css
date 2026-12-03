@@ -1,0 +1,319 @@
+/* ==========================================================================
+   Neth Fashion — Design System (60-30-10) & Modern Motion
+   ========================================================================== */
+
+:root {
+  /* 60% Base Neutra — Fundos claros e superfícies limpas */
+  --bg-base-60: #FFFFFF;
+  --bg-surface-60: #F8FAFC;
+  --border-subtle-60: #E5E7EB;
+
+  /* 30% Estrutura Secundária — Cor institucional de apoio, títulos e rodapé */
+  --secondary-ink-30: #171513;
+  --secondary-sand-30: #F2EDE4;
+  --secondary-muted-30: #4B5563;
+
+  /* 10% Ação e Destaque — Cor da marca + CTA de conversão padronizado */
+  --accent-brand-10: #A67C46;
+  --accent-brand-dark-10: #856133;
+  --accent-cta-10: #15803D;
+  --accent-cta-hover-10: #166534;
+  --accent-festive-10: #B84A39;
+
+  /* Tipografia */
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Efeitos */
+  --shadow-elevated: 0 22px 48px -16px rgba(23, 21, 19, 0.14), 0 6px 18px -6px rgba(166, 124, 70, 0.12);
+}
+
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-base-60);
+    color: var(--secondary-ink-30);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* ==========================================================================
+   Header com Glasmorfismo Progressivo & Barra de Progresso
+   ========================================================================== */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent-brand-10), var(--accent-cta-10));
+  z-index: 60;
+  pointer-events: none;
+}
+
+.site-header {
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+  transition: background-color 0.25s ease, backdrop-filter 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.site-header.header-scrolled {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 12px 32px -12px rgba(23, 21, 19, 0.16);
+  border-bottom-color: rgba(166, 124, 70, 0.35);
+}
+
+/* ==========================================================================
+   Botões Padronizados & Alvos de Toque (Mínimo 44x44px)
+   ========================================================================== */
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.btn-cta-primary {
+  min-height: 48px;
+  background-color: var(--accent-cta-10);
+  color: #FFFFFF;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 10px 24px -8px rgba(21, 128, 61, 0.45);
+}
+
+.btn-cta-primary:hover {
+  background-color: var(--accent-cta-hover-10);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -8px rgba(21, 128, 61, 0.55);
+}
+
+.btn-secondary-ink {
+  min-height: 48px;
+  background-color: var(--secondary-ink-30);
+  color: #FFFFFF;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-secondary-ink:hover {
+  background-color: var(--accent-brand-dark-10);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Hero Cinematográfico com Animação Ken Burns + Crossfade
+   ========================================================================== */
+.hero-kenburns-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1) translate3d(0, 0, 0);
+  animation: kenBurnsCycle 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-kenburns-slide:nth-child(1) {
+  animation-delay: 0s;
+  opacity: 1;
+}
+
+.hero-kenburns-slide:nth-child(2) {
+  animation-delay: 6s;
+}
+
+.hero-kenburns-slide:nth-child(3) {
+  animation-delay: 12s;
+}
+
+@keyframes kenBurnsCycle {
+  0% {
+    opacity: 0;
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  8% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 1;
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+  42% {
+    opacity: 0;
+    transform: scale(1.1) translate3d(-2%, -1.5%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+}
+
+.hero-overlay {
+  background: linear-gradient(
+    115deg,
+    rgba(23, 21, 19, 0.88) 0%,
+    rgba(23, 21, 19, 0.72) 52%,
+    rgba(23, 21, 19, 0.56) 100%
+  );
+}
+
+/* ==========================================================================
+   Cards com Bordas Modernas Animadas (@property --border-angle)
+   ========================================================================== */
+.animated-border-card {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--border-angle),
+    rgba(166, 124, 70, 0.18) 0deg,
+    var(--accent-brand-10) 70deg,
+    var(--accent-cta-10) 130deg,
+    rgba(166, 124, 70, 0.18) 210deg,
+    rgba(23, 21, 19, 0.12) 360deg
+  );
+  animation: spinBorderAngle 6s linear infinite;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+}
+
+.animated-border-card::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 1.75rem;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0deg,
+    rgba(166, 124, 70, 0.22) 80deg,
+    rgba(21, 128, 61, 0.18) 140deg,
+    transparent 220deg
+  );
+  filter: blur(14px);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+.animated-border-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-elevated);
+}
+
+.animated-border-card:hover::before {
+  opacity: 1;
+}
+
+.animated-border-inner {
+  background-color: var(--bg-base-60);
+  border-radius: calc(1.5rem - 2px);
+  height: 100%;
+  overflow: hidden;
+}
+
+@keyframes spinBorderAngle {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+/* ==========================================================================
+   Scroll Reveal (IntersectionObserver) & Parallax GPU
+   ========================================================================== */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-parallax] {
+  will-change: transform;
+}
+
+/* Estados ativos do catálogo */
+.size-btn-active {
+  background-color: var(--secondary-ink-30) !important;
+  color: #FFFFFF !important;
+  border-color: var(--secondary-ink-30) !important;
+}
+
+.filter-tab-active {
+  background-color: var(--secondary-ink-30) !important;
+  color: #FFFFFF !important;
+  border-color: var(--secondary-ink-30) !important;
+}
+
+.delivery-pill-active {
+  background-color: var(--accent-brand-10) !important;
+  color: #FFFFFF !important;
+  border-color: var(--accent-brand-10) !important;
+}
+
+/* ==========================================================================
+   Acessibilidade: Respeito obrigatório a prefers-reduced-motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-kenburns-slide {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .hero-kenburns-slide:nth-child(1) {
+    opacity: 1;
+  }
+
+  .hero-kenburns-slide:nth-child(2),
+  .hero-kenburns-slide:nth-child(3) {
+    opacity: 0;
+  }
+
+  .animated-border-card {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  [data-parallax] {
+    transform: none !important;
+  }
+}

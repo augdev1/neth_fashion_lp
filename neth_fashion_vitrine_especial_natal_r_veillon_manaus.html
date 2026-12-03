@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neth Fashion — Coleção Natal & Réveillon | Parque das Laranjeiras, Manaus</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografia Editorial Boutique + Alta Legibilidade -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            boutiqueIvory: '#FAF8F5',    // Marfim editorial quente
+            boutiqueSand: '#F2EDE4',     // Bege areia suave para seções
+            boutiqueInk: '#171513',      // Preto carvão sofisticado
+            boutiqueGold: '#A67C46',     // Dourado champanhe elegante
+            boutiqueGoldDark: '#856133', // Dourado profundo para hover
+            boutiqueTerra: '#B84A39',    // Terracota festivo (destaque Natal/Urgência)
+            boutiqueBorder: '#E5DEC9'    // Linhas sutis
+          },
+          fontFamily: {
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      font-size: 16px;
+    }
+
+    body {
+      background-color: #FAF8F5;
+      color: #171513;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .boutique-shadow {
+      box-shadow: 0 20px 44px -16px rgba(23, 21, 19, 0.14), 0 4px 14px -4px rgba(166, 124, 70, 0.10);
+    }
+
+    .look-card {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.2s ease;
+    }
+    .look-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 40px -14px rgba(23, 21, 19, 0.15);
+    }
+
+    .size-btn-active {
+      background-color: #171513 !important;
+      color: #FAF8F5 !important;
+      border-color: #171513 !important;
+    }
+
+    .filter-tab-active {
+      background-color: #171513 !important;
+      color: #FAF8F5 !important;
+      border-color: #171513 !important;
+    }
+
+    .delivery-pill-active {
+      background-color: #A67C46 !important;
+      color: #FFFFFF !important;
+      border-color: #A67C46 !important;
+    }
+
+    /* Alvos de toque confortáveis */
+    button, input, a.touch-btn {
+      min-height: 48px;
+    }
+  </style>
+</head>
+<body class="selection:bg-boutiqueGold selection:text-white pb-24 md:pb-0">
+
+  <!-- =========================================================================
+       1. BARRA SUPERIOR DE ESCASSEZ & ENTREGA EM MANAUS
+       ========================================================================= -->
+  <div class="bg-boutiqueInk text-boutiqueIvory border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span>COLEÇÃO NATAL & RÉVEILLON • PEÇAS LIMITADAS EM MANAUS</span>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-xs">
+        <span class="hidden sm:inline text-boutiqueIvory/80">PARQUE DAS LARANJEIRAS</span>
+        <a id="top-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="underline text-amber-300 hover:text-white font-bold">
+          WHATS: (92) 99129-6334
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. CABEÇALHO EDITORIAL BOUTIQUE
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 bg-boutiqueIvory/95 backdrop-blur-md border-b border-boutiqueBorder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      
+      <!-- Marca da Loja -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-full bg-boutiqueInk text-boutiqueIvory flex items-center justify-center font-editorial italic font-bold text-2xl shrink-0">
+          N
+        </div>
+        <div>
+          <span id="header-store-name" class="font-editorial font-bold text-2xl sm:text-3xl tracking-tight text-boutiqueInk block leading-none">
+            Neth Fashion
+          </span>
+          <span id="header-store-sub" class="font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-boutiqueGoldDark block mt-1">
+            MODA FEMININA • MANAUS
+          </span>
+        </div>
+      </a>
+
+      <!-- Ações Rápidas -->
+      <div class="flex items-center gap-2.5">
+        <a href="#vitrine" class="hidden sm:inline-flex touch-btn rounded-full border border-boutiqueInk/25 hover:border-boutiqueInk text-boutiqueInk font-semibold text-xs uppercase tracking-wider px-5 py-2.5 items-center justify-center transition">
+          Ver Looks
+        </a>
+        <a href="#sacola-reserva" class="touch-btn rounded-full bg-boutiqueInk hover:bg-boutiqueGoldDark text-white font-semibold text-xs uppercase tracking-wider px-5 py-2.5 inline-flex items-center justify-center gap-2 shadow-sm transition">
+          <span>Minha Reserva</span>
+          <span id="header-bag-count" class="bg-boutiqueGold text-white font-mono text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       3. HERO EDITORIAL: LOOKS DE FIM DE ANO + RESERVA SEM FILA
+       ========================================================================= -->
+  <section class="border-b border-boutiqueBorder bg-gradient-to-b from-boutiqueSand/70 to-boutiqueIvory">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      
+      <!-- Coluna Esquerda: Copy Editorial & Gatilho de Fim de Ano -->
+      <div class="lg:col-span-6 space-y-5">
+        <div class="inline-flex items-center gap-2 bg-white border border-boutiqueBorder px-4 py-1.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider text-boutiqueTerra shadow-2xs">
+          <span>✨ ESPECIAL DEZEMBRO • ENTREGA RÁPIDA OU RETIRADA</span>
+        </div>
+
+        <h1 class="font-editorial font-bold text-4xl sm:text-5xl lg:text-[56px] leading-[1.06] tracking-tight text-boutiqueInk">
+          Seu look de <span class="italic text-boutiqueGoldDark">Natal & Réveillon</span> reservado em 1 minuto.
+        </h1>
+
+        <p class="text-base sm:text-lg text-stone-700 leading-relaxed max-w-xl">
+          Escolha suas peças favoritas, selecione o tamanho disponível e envie sua reserva pronta direto no WhatsApp — antes que a numeração esgote na loja.
+        </p>
+
+        <!-- Selos de Facilidade -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <div class="bg-white rounded-2xl border border-boutiqueBorder p-3.5">
+            <span class="font-mono text-[11px] font-bold text-boutiqueGoldDark uppercase block">01 • TAMANHOS</span>
+            <span class="font-bold text-sm text-boutiqueInk">P, M, G e GG na vitrine</span>
+          </div>
+          <div class="bg-white rounded-2xl border border-boutiqueBorder p-3.5">
+            <span class="font-mono text-[11px] font-bold text-boutiqueGoldDark uppercase block">02 • DELIVERY</span>
+            <span class="font-bold text-sm text-boutiqueInk">Entrega em toda Manaus</span>
+          </div>
+          <div class="bg-white rounded-2xl border border-boutiqueBorder p-3.5">
+            <span class="font-mono text-[11px] font-bold text-boutiqueGoldDark uppercase block">03 • PAGAMENTO</span>
+            <span class="font-bold text-sm text-boutiqueInk">Pix ou Cartão até 3x</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+          <a href="#vitrine" class="touch-btn rounded-full bg-boutiqueInk hover:bg-boutiqueGoldDark text-white font-bold uppercase tracking-wider text-xs sm:text-sm px-8 py-4 flex items-center justify-center text-center shadow-md transition">
+            Explorar Coleção Festas ↓
+          </a>
+          <a id="hero-direct-wa" href="#" target="_blank" rel="noopener noreferrer" class="touch-btn rounded-full bg-white hover:bg-boutiqueSand border border-boutiqueInk/25 text-boutiqueInk font-bold uppercase tracking-wider text-xs sm:text-sm px-7 py-4 flex items-center justify-center text-center transition">
+            Chamar Vendedora ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Destaque Visual Look Assinatura -->
+      <div class="lg:col-span-6">
+        <div class="relative bg-white rounded-[32px] border border-boutiqueBorder p-3 sm:p-4 boutique-shadow">
+          <div class="relative rounded-[24px] overflow-hidden aspect-[4/4.3] bg-boutiqueSand">
+            <img
+              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85"
+              alt="Coleção Festas e Fim de Ano"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x850/F2EDE4/171513?text=COLE%C3%87%C3%83O+FESTAS';"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+
+            <!-- Badge Superior -->
+            <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm text-boutiqueInk font-mono text-xs font-bold uppercase px-3.5 py-1.5 rounded-full shadow-sm">
+              ★ MAIS PROCURADO PARA O RÉVEILLON
+            </div>
+
+            <!-- Info Inferior sobre a Imagem -->
+            <div class="absolute bottom-4 inset-x-4 bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="font-mono text-[11px] font-bold uppercase text-boutiqueGoldDark block">
+                  DESTAQUE DA SEMANA
+                </span>
+                <h2 class="font-editorial font-bold text-2xl text-boutiqueInk leading-tight">
+                  Vestido Midi Aura Branca
+                </h2>
+                <span class="font-mono font-bold text-base text-boutiqueTerra">
+                  R$ 139,90 <span class="text-xs font-normal text-stone-500">ou 3x sem juros</span>
+                </span>
+              </div>
+              <a href="#vitrine" class="touch-btn shrink-0 rounded-xl bg-boutiqueInk hover:bg-boutiqueGoldDark text-white font-bold text-xs uppercase tracking-wider px-5 py-3 flex items-center justify-center transition">
+                Escolher Tamanho →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       4. VITRINE INTERATIVA COM FILTRO POR OCASIÃO & SELEÇÃO DE TAMANHO
+       ========================================================================= -->
+  <section id="vitrine" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-boutiqueBorder">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-boutiqueGoldDark font-bold block mb-2">
+          VITRINE DE FIM DE ANO
+        </span>
+        <h2 class="font-editorial font-bold text-3xl sm:text-4xl lg:text-5xl text-boutiqueInk leading-tight">
+          Escolha o look e toque no seu tamanho
+        </h2>
+        <p class="text-base sm:text-lg text-stone-600 mt-1.5">
+          Selecione uma ou mais peças para montar sua sacola de reserva rápida no WhatsApp.
+        </p>
+      </div>
+
+      <!-- Abas de Filtro por Ocasião -->
+      <div id="occasion-filters" class="flex flex-nowrap items-center gap-1.5 sm:gap-2.5 overflow-x-auto pb-1">
+        <!-- Renderizado via JS -->
+      </div>
+    </div>
+
+    <!-- Grade de Looks -->
+    <div id="looks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Renderizado via JS -->
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5. SACOLA DE RESERVA RÁPIDA (ZERO FRICÇÃO NO WHATSAPP)
+       ========================================================================= -->
+  <section id="sacola-reserva" class="bg-boutiqueSand/60 border-b border-boutiqueBorder py-14">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="bg-white rounded-[32px] border border-boutiqueBorder overflow-hidden boutique-shadow">
+        
+        <div class="bg-boutiqueInk text-boutiqueIvory px-6 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-amber-300 block">
+              RESERVA PRIORITÁRIA • SEM CADASTRO
+            </span>
+            <h2 class="font-editorial font-bold text-2xl sm:text-3xl text-white mt-0.5">
+              Finalizar pedido no WhatsApp
+            </h2>
+          </div>
+          <div class="bg-white/10 border border-white/20 px-4 py-2 rounded-2xl font-mono text-base sm:text-lg font-bold text-amber-300 shrink-0">
+            TOTAL: <span id="bag-total">R$ 0,00</span>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          
+          <!-- Lista de Peças Selecionadas -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="font-bold text-sm uppercase tracking-wider text-boutiqueInk">
+                Peças selecionadas na vitrine:
+              </span>
+              <button type="button" id="btn-clear-bag" class="text-xs font-mono font-bold text-boutiqueTerra hover:underline hidden cursor-pointer" style="min-height: auto;">
+                Limpar lista
+              </button>
+            </div>
+
+            <div id="bag-items-list" class="rounded-2xl bg-boutiqueIvory border border-boutiqueBorder p-4 sm:p-5 space-y-3">
+              <p class="text-stone-500 text-sm sm:text-base">
+                Nenhuma peça adicionada ainda. Escolha um tamanho nos looks acima para reservar.
+              </p>
+            </div>
+          </div>
+
+          <!-- Modalidade: Delivery Manaus vs Retirada na Loja -->
+          <div>
+            <label class="block font-bold text-sm uppercase tracking-wider text-boutiqueInk mb-2.5">
+              1. Como você deseja receber?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" data-delivery="Entrega Delivery (Manaus)" class="delivery-pill delivery-pill-active rounded-2xl border border-boutiqueBorder bg-boutiqueIvory text-boutiqueInk font-bold text-sm sm:text-base px-5 py-3.5 text-center transition cursor-pointer">
+                Entrega Delivery em Manaus
+              </button>
+              <button type="button" data-delivery="Retirar na Loja (Parque das Laranjeiras)" class="delivery-pill rounded-2xl border border-boutiqueBorder bg-boutiqueIvory hover:border-boutiqueGold text-boutiqueInk font-bold text-sm sm:text-base px-5 py-3.5 text-center transition cursor-pointer">
+                Retirar na Loja Física
+              </button>
+            </div>
+          </div>
+
+          <!-- Dados Mínimos -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="client-name" class="block font-bold text-sm uppercase tracking-wider text-boutiqueInk mb-2">
+                2. Seu nome
+              </label>
+              <input
+                id="client-name"
+                type="text"
+                placeholder="Ex: Camila Souza"
+                class="w-full rounded-xl border border-boutiqueBorder bg-boutiqueIvory focus:bg-white focus:border-boutiqueInk text-boutiqueInk text-base px-4 py-3 focus:outline-none transition"
+              />
+            </div>
+
+            <div id="bairro-wrapper">
+              <label for="client-bairro" class="block font-bold text-sm uppercase tracking-wider text-boutiqueInk mb-2">
+                3. Seu bairro <span class="font-normal text-stone-500">(para calcular entrega)</span>
+              </label>
+              <input
+                id="client-bairro"
+                type="text"
+                placeholder="Ex: Parque das Laranjeiras, Flores, Adrianópolis..."
+                class="w-full rounded-xl border border-boutiqueBorder bg-boutiqueIvory focus:bg-white focus:border-boutiqueInk text-boutiqueInk text-base px-4 py-3 focus:outline-none transition"
+              />
+            </div>
+          </div>
+
+          <p id="bag-alert" class="hidden rounded-xl bg-red-50 border border-boutiqueTerra text-boutiqueTerra font-bold text-sm p-3.5"></p>
+
+          <!-- Botão Principal de Envio -->
+          <button
+            id="btn-send-reservation"
+            type="button"
+            class="w-full rounded-2xl bg-boutiqueInk hover:bg-boutiqueGoldDark text-white font-bold uppercase tracking-wider text-base sm:text-lg py-4 px-6 shadow-lg flex items-center justify-center gap-3 transition cursor-pointer"
+          >
+            <span>Reservar Looks no WhatsApp</span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       6. LOCALIZAÇÃO, PROVADOR & RODAPÉ
+       ========================================================================= -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div class="bg-white rounded-[28px] border border-boutiqueBorder p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      
+      <div class="lg:col-span-5 space-y-2">
+        <span class="font-mono text-xs uppercase tracking-widest text-boutiqueGoldDark font-bold block">
+          LOJA FÍSICA & PROVADOR
+        </span>
+        <h3 id="footer-store-name" class="font-editorial font-bold text-3xl text-boutiqueInk">
+          Neth Fashion
+        </h3>
+        <p id="footer-address" class="text-base font-bold text-stone-800">
+          Rua Barão de Cocais, 290 — Parque das Laranjeiras, Flores
+        </p>
+        <p class="text-sm text-stone-600">
+          Manaus - AM • Atendimento presencial e delivery para toda a cidade.
+        </p>
+      </div>
+
+      <div class="lg:col-span-4 space-y-1.5">
+        <span class="font-mono text-xs uppercase tracking-widest text-boutiqueGoldDark font-bold block">
+          HORÁRIO ESPECIAL DE DEZEMBRO
+        </span>
+        <p class="text-sm sm:text-base text-boutiqueInk"><strong>Segunda a Sábado:</strong> 09h00 às 19h30</p>
+        <p class="text-sm sm:text-base text-boutiqueInk"><strong>Atendimento WhatsApp:</strong> Resposta rápida</p>
+      </div>
+
+      <div class="lg:col-span-3 flex flex-col gap-3">
+        <a id="footer-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="touch-btn rounded-xl bg-boutiqueInk hover:bg-boutiqueGoldDark text-white font-bold text-sm uppercase tracking-wider px-5 py-3.5 text-center flex items-center justify-center transition">
+          WhatsApp (92) 99129-6334
+        </a>
+        <a id="footer-maps-btn" href="#" target="_blank" rel="noopener noreferrer" class="touch-btn rounded-xl border border-boutiqueInk/25 hover:border-boutiqueInk text-boutiqueInk font-bold text-sm uppercase tracking-wider px-5 py-3.5 text-center flex items-center justify-center transition">
+          Abrir no Google Maps ↗
+        </a>
+      </div>
+
+    </div>
+
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-xs text-stone-500">
+      <span id="footer-copy">NETH FASHION • COLEÇÃO NATAL & RÉVEILLON</span>
+      <span>PARQUE DAS LARANJEIRAS • MANAUS - AM</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       BARRA FIXA INFERIOR NO CELULAR
+       ========================================================================= -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-boutiqueInk text-white border-t border-white/15 px-4 py-3 shadow-2xl">
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <span id="mobile-bar-count" class="font-mono text-[11px] uppercase text-amber-300 block">0 PEÇAS NA RESERVA</span>
+        <span id="mobile-bar-total" class="font-mono font-bold text-lg text-white">R$ 0,00</span>
+      </div>
+      <a href="#sacola-reserva" class="touch-btn rounded-xl bg-boutiqueGold text-white font-bold uppercase tracking-wider text-xs px-5 py-3 flex items-center justify-center gap-1.5">
+        <span>Finalizar Reserva</span>
+        <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CONFIGURAÇÃO RÁPIDA PARA ADAPTAR A QUALQUER LOJA DE ROUPAS EM 2 MINUTOS
+       ========================================================================= -->
+  <script>
+    const MODA_CONFIG = {
+      storeName: "Neth Fashion",
+      tagline: "MODA FEMININA • MANAUS",
+      whatsappNumber: "5592991296334", // (92) 99129-6334
+      displayPhone: "(92) 99129-6334",
+      address: "Rua Barão de Cocais, 290 — Parque das Laranjeiras, Flores",
+      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Barao+de+Cocais+290+Parque+das+Laranjeiras+Manaus",
+      products: [
+        {
+          id: 1,
+          occasion: "Réveillon",
+          badge: "RÉVEILLON • ESTOQUE LIMITADO",
+          name: "Vestido Midi Aura Branca",
+          price: 139.90,
+          sizes: ["P", "M", "G"],
+          image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80",
+          desc: "Caimento fluido com tecido leve e fresco, ideal para a virada do ano em Manaus."
+        },
+        {
+          id: 2,
+          occasion: "Natal",
+          badge: "ESPECIAL NATAL",
+          name: "Conjunto Alfaiataria Terracota",
+          price: 159.90,
+          sizes: ["P", "M", "G", "GG"],
+          image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=80",
+          desc: "Blusa estruturada + short-saia cintura alta com acabamento impecável para a ceia."
+        },
+        {
+          id: 3,
+          occasion: "Amigo Oculto",
+          badge: "PRESENTE ATÉ R$ 99",
+          name: "Cropped Linho & Brilho + Saia",
+          price: 89.90,
+          sizes: ["P", "M", "G"],
+          image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80",
+          desc: "Opção versátil e elegante para presentear no amigo oculto ou usar nas confraternizações."
+        },
+        {
+          id: 4,
+          occasion: "Réveillon",
+          badge: "DOURADO & CHAMPANHE",
+          name: "Macacão Longo Dourado Areia",
+          price: 169.90,
+          sizes: ["M", "G", "GG"],
+          image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=80",
+          desc: "Modelagem alongada que valoriza a silhueta com conforto absoluto."
+        },
+        {
+          id: 5,
+          occasion: "Natal",
+          badge: "CLÁSSICO FESTAS",
+          name: "Vestido Curto Vermelho Rubi",
+          price: 119.90,
+          sizes: ["P", "M", "G"],
+          image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=700&q=80",
+          desc: "Cor vibrante com recorte moderno e tecido que não amassa fácil."
+        },
+        {
+          id: 6,
+          occasion: "Amigo Oculto",
+          badge: "KIT PRESENTE",
+          name: "Blusa Cetim + Acessório Festas",
+          price: 79.90,
+          sizes: ["P", "M", "G", "GG"],
+          image: "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=700&q=80",
+          desc: "Acompanha embalagem especial de presente pronta para entregar no Natal."
+        }
+      ]
+    };
+
+    // Estado da Aplicação
+    let activeOccasion = "Todos";
+    let selectedSizes = {}; // { productId: "M" }
+    let reservationBag = []; // [{ id, name, size, price, qty }]
+    let deliveryMode = "Entrega Delivery (Manaus)";
+
+    function formatBRL(val) {
+      return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    // Preencher dados institucionais
+    document.getElementById("header-store-name").textContent = MODA_CONFIG.storeName;
+    document.getElementById("header-store-sub").textContent = MODA_CONFIG.tagline;
+    document.getElementById("footer-store-name").textContent = MODA_CONFIG.storeName;
+    document.getElementById("footer-address").textContent = MODA_CONFIG.address;
+    document.getElementById("footer-copy").textContent = `${MODA_CONFIG.storeName.toUpperCase()} • COLEÇÃO NATAL & RÉVEILLON`;
+    document.getElementById("footer-maps-btn").href = MODA_CONFIG.googleMapsUrl;
+
+    const directWaMsg = encodeURIComponent(`Olá, *${MODA_CONFIG.storeName}*! Vi a vitrine de fim de ano e gostaria de ver os looks disponíveis.`);
+    const directWaUrl = `https://wa.me/${MODA_CONFIG.whatsappNumber}?text=${directWaMsg}`;
+    document.getElementById("top-wa-link").href = directWaUrl;
+    document.getElementById("top-wa-link").textContent = `WHATS: ${MODA_CONFIG.displayPhone}`;
+    document.getElementById("hero-direct-wa").href = directWaUrl;
+    document.getElementById("footer-wa-btn").href = directWaUrl;
+    document.getElementById("footer-wa-btn").textContent = `WhatsApp ${MODA_CONFIG.displayPhone}`;
+
+    // Renderizar Abas de Ocasião
+    const filtersContainer = document.getElementById("occasion-filters");
+    const occasions = ["Todos", ...new Set(MODA_CONFIG.products.map((p) => p.occasion))];
+
+    function renderFilters() {
+      filtersContainer.innerHTML = "";
+      occasions.forEach((occ) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `shrink-0 whitespace-nowrap rounded-full border border-boutiqueBorder px-3.5 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition cursor-pointer ${
+          activeOccasion === occ ? "filter-tab-active" : "bg-white text-boutiqueInk hover:border-boutiqueInk"
+        }`;
+        btn.textContent = occ === "Todos" ? "Todos os Looks" : occ;
+        btn.addEventListener("click", () => {
+          activeOccasion = occ;
+          renderFilters();
+          renderLooks();
+        });
+        filtersContainer.appendChild(btn);
+      });
+    }
+
+    // Renderizar Cards da Vitrine
+    const looksGrid = document.getElementById("looks-grid");
+
+    function renderLooks() {
+      const filtered = activeOccasion === "Todos"
+        ? MODA_CONFIG.products
+        : MODA_CONFIG.products.filter((p) => p.occasion === activeOccasion);
+
+      looksGrid.innerHTML = "";
+      filtered.forEach((prod) => {
+        if (!selectedSizes[prod.id]) {
+          selectedSizes[prod.id] = prod.sizes[0];
+        }
+
+        const card = document.createElement("article");
+        card.className = "look-card bg-white rounded-[26px] border border-boutiqueBorder overflow-hidden flex flex-col justify-between";
+
+        const sizesHTML = prod.sizes.map((sz) => {
+          const isSelected = selectedSizes[prod.id] === sz;
+          return `
+            <button
+              type="button"
+              data-prod-id="${prod.id}"
+              data-size="${sz}"
+              class="size-selector w-11 h-11 rounded-xl border border-boutiqueBorder font-mono text-xs font-bold transition cursor-pointer ${
+                isSelected ? "size-btn-active" : "bg-boutiqueIvory text-boutiqueInk hover:border-boutiqueInk"
+              }"
+              style="min-height: 44px;"
+            >
+              ${sz}
+            </button>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div>
+            <div class="relative aspect-[4/4.2] bg-boutiqueSand overflow-hidden">
+              <img
+                src="${prod.image}"
+                alt="${prod.name}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/700x750/F2EDE4/171513?text=${encodeURIComponent(prod.name)}';"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-boutiqueInk font-mono text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-2xs">
+                ${prod.badge}
+              </span>
+            </div>
+
+            <div class="p-5 pb-3">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-editorial font-bold text-2xl text-boutiqueInk leading-snug">
+                  ${prod.name}
+                </h3>
+              </div>
+              <p class="font-mono font-bold text-lg text-boutiqueTerra mt-1">
+                ${formatBRL(prod.price)}
+              </p>
+              <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                ${prod.desc}
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 pt-3 border-t border-boutiqueBorder/70 space-y-3.5">
+            <div>
+              <span class="font-mono text-[11px] font-bold uppercase text-stone-500 block mb-2">
+                ESCOLHA O TAMANHO:
+              </span>
+              <div class="flex flex-wrap gap-2">
+                ${sizesHTML}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              data-add-id="${prod.id}"
+              class="add-to-bag-btn w-full rounded-xl bg-boutiqueInk hover:bg-boutiqueGoldDark text-white font-bold text-xs uppercase tracking-wider py-3.5 px-4 flex items-center justify-center gap-2 transition cursor-pointer"
+            >
+              <span>+ Reservar Tamanho ${selectedSizes[prod.id]}</span>
+            </button>
+          </div>
+        `;
+
+        looksGrid.appendChild(card);
+      });
+
+      // Eventos de troca de tamanho
+      document.querySelectorAll(".size-selector").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pId = Number(btn.getAttribute("data-prod-id"));
+          const sz = btn.getAttribute("data-size");
+          selectedSizes[pId] = sz;
+          renderLooks();
+        });
+      });
+
+      // Eventos de adicionar à reserva
+      document.querySelectorAll(".add-to-bag-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pId = Number(btn.getAttribute("data-add-id"));
+          const product = MODA_CONFIG.products.find((p) => p.id === pId);
+          const chosenSize = selectedSizes[pId];
+
+          const existing = reservationBag.find((item) => item.id === pId && item.size === chosenSize);
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            reservationBag.push({
+              id: product.id,
+              name: product.name,
+              size: chosenSize,
+              price: product.price,
+              qty: 1
+            });
+          }
+
+          renderBag();
+          document.getElementById("sacola-reserva").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    // Atualizar Sacola de Reserva
+    function renderBag() {
+      const listEl = document.getElementById("bag-items-list");
+      const totalEl = document.getElementById("bag-total");
+      const headerCountEl = document.getElementById("header-bag-count");
+      const mobileCountEl = document.getElementById("mobile-bar-count");
+      const mobileTotalEl = document.getElementById("mobile-bar-total");
+      const clearBtn = document.getElementById("btn-clear-bag");
+
+      const totalQty = reservationBag.reduce((acc, item) => acc + item.qty, 0);
+      const totalValue = reservationBag.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      headerCountEl.textContent = totalQty;
+      mobileCountEl.textContent = `${totalQty} ${totalQty === 1 ? "PEÇA" : "PEÇAS"} NA RESERVA`;
+      totalEl.textContent = formatBRL(totalValue);
+      mobileTotalEl.textContent = formatBRL(totalValue);
+
+      if (reservationBag.length === 0) {
+        clearBtn.classList.add("hidden");
+        listEl.innerHTML = `<p class="text-stone-500 text-sm sm:text-base">Nenhuma peça adicionada ainda. Escolha um tamanho nos looks acima para reservar.</p>`;
+        return;
+      }
+
+      clearBtn.classList.remove("hidden");
+      listEl.innerHTML = "";
+
+      reservationBag.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between gap-3 bg-white border border-boutiqueBorder rounded-xl p-3.5";
+        row.innerHTML = `
+          <div>
+            <span class="font-bold text-sm sm:text-base text-boutiqueInk block">${item.qty}x ${item.name}</span>
+            <span class="font-mono text-xs font-bold text-boutiqueGoldDark uppercase">
+              Tamanho: ${item.size} • ${formatBRL(item.price * item.qty)}
+            </span>
+          </div>
+          <button
+            type="button"
+            aria-label="Remover peça"
+            class="text-xs font-mono font-bold text-boutiqueTerra hover:underline px-2 py-1 cursor-pointer"
+            style="min-height: 36px;"
+          >
+            Remover
+          </button>
+        `;
+        row.querySelector("button").addEventListener("click", () => {
+          reservationBag.splice(idx, 1);
+          renderBag();
+        });
+        listEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("btn-clear-bag").addEventListener("click", () => {
+      reservationBag = [];
+      renderBag();
+    });
+
+    // Alternância Delivery vs Retirada
+    const deliveryBtns = document.querySelectorAll(".delivery-pill");
+    const bairroWrapper = document.getElementById("bairro-wrapper");
+
+    deliveryBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        deliveryBtns.forEach((b) => b.classList.remove("delivery-pill-active"));
+        btn.classList.add("delivery-pill-active");
+        deliveryMode = btn.getAttribute("data-delivery");
+        bairroWrapper.style.display = deliveryMode.startsWith("Retirar") ? "none" : "block";
+      });
+    });
+
+    // Envio Final para o WhatsApp da Loja
+    document.getElementById("btn-send-reservation").addEventListener("click", () => {
+      const alertBox = document.getElementById("bag-alert");
+      const clientName = document.getElementById("client-name").value.trim();
+      const clientBairro = document.getElementById("client-bairro").value.trim();
+
+      if (reservationBag.length === 0) {
+        alertBox.textContent = "Escolha pelo menos 1 look e tamanho na vitrine acima antes de enviar.";
+        alertBox.classList.remove("hidden");
+        return;
+      }
+      alertBox.classList.add("hidden");
+
+      const totalValue = reservationBag.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const itemsFormatted = reservationBag.map(
+        (item) => `• ${item.qty}x *${item.name}* (Tam: *${item.size}*) — ${formatBRL(item.price * item.qty)}`
+      );
+
+      const lines = [
+        `Olá, *${MODA_CONFIG.storeName}*! Quero reservar estas peças da coleção de fim de ano:`,
+        `--------------------------------`,
+        ...itemsFormatted,
+        `--------------------------------`,
+        `*Total estimado:* ${formatBRL(totalValue)}`,
+        `*Recebimento:* ${deliveryMode}`,
+        clientName ? `*Cliente:* ${clientName}` : null,
+        deliveryMode.startsWith("Entrega") && clientBairro ? `*Bairro:* ${clientBairro}` : null,
+        `--------------------------------`,
+        `Consegue confirmar a disponibilidade pra mim?`
+      ].filter(Boolean);
+
+      const url = `https://wa.me/${MODA_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    // Inicializar
+    renderFilters();
+    renderLooks();
+    renderBag();
+  </script>
+</body>
+</html>

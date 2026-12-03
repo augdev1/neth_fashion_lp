@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo & Reserva — Neth Fashion | Manaus</title>
+  <meta name="description" content="Filtre looks por ocasião (Natal, Réveillon, Amigo Oculto), escolha seu tamanho e envie sua reserva no WhatsApp da Neth Fashion." />
+
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#F8FAFC] text-[#171513] selection:bg-[#A67C46] selection:text-white pb-24 md:pb-0">
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header id="site-header" class="site-header sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <a href="./" class="flex items-center gap-3 touch-target" aria-label="Voltar para Neth Fashion Início">
+        <img src="assets/logo.svg" alt="Logo Neth Fashion" width="44" height="44" class="w-11 h-11 rounded-xl shrink-0" />
+        <div>
+          <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#171513] block leading-none">
+            Neth Fashion
+          </span>
+          <span class="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-[#856133] block mt-1">
+            Catálogo • Manaus
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegação do catálogo" class="flex items-center gap-3">
+        <a href="./" class="hidden sm:inline-flex touch-target items-center rounded-full border border-gray-300 hover:border-[#171513] text-[#171513] font-semibold text-xs uppercase tracking-wider px-5 py-2.5 transition">
+          ← Início
+        </a>
+        <a href="#sacola-reserva" class="btn-secondary-ink rounded-full px-5 py-2.5 text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2">
+          <span>Minha Reserva</span>
+          <span id="header-bag-count" class="bg-[#A67C46] text-white font-mono text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Vitrine Interativa -->
+    <section id="vitrine" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-[#856133] font-bold block mb-2">
+            Vitrine Interativa • Fim de Ano
+          </span>
+          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#171513] leading-tight">
+            Escolha o look e toque no seu tamanho
+          </h1>
+          <p class="text-base sm:text-lg text-gray-600 mt-2">
+            Selecione uma ou mais peças para montar sua reserva rápida no WhatsApp.
+          </p>
+        </div>
+
+        <div id="occasion-filters" class="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Filtrar looks por ocasião">
+          <!-- Renderizado via js/app.js -->
+        </div>
+      </div>
+
+      <div id="looks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Renderizado via js/app.js -->
+      </div>
+    </section>
+
+    <!-- Sacola de Reserva Rápida -->
+    <section id="sacola-reserva" class="bg-[#F2EDE4] border-t border-[#E5DEC9] py-14">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="bg-white rounded-3xl border border-[#E5DEC9] overflow-hidden shadow-xl">
+          <div class="bg-[#171513] text-white px-6 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-[#E5C28B] block">
+                Reserva Prioritária • Sem Cadastro
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-0.5">
+                Finalizar pedido no WhatsApp
+              </h2>
+            </div>
+            <div class="bg-white/10 border border-white/20 px-4 py-2 rounded-2xl font-mono text-base sm:text-lg font-bold text-[#E5C28B] shrink-0">
+              TOTAL: <span id="bag-total">R$ 0,00</span>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-6">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="font-bold text-sm uppercase tracking-wider text-[#171513]">
+                  Peças selecionadas na vitrine:
+                </span>
+                <button type="button" id="btn-clear-bag" class="touch-target text-xs font-mono font-bold text-[#B84A39] hover:underline hidden cursor-pointer px-2">
+                  Limpar lista
+                </button>
+              </div>
+              <div id="bag-items-list" class="rounded-2xl bg-[#F8FAFC] border border-gray-200 p-4 sm:p-5 space-y-3">
+                <p class="text-gray-600 text-sm sm:text-base">
+                  Nenhuma peça adicionada ainda. Escolha um tamanho nos looks acima para reservar.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <span class="block font-bold text-sm uppercase tracking-wider text-[#171513] mb-2.5">
+                1. Como você deseja receber?
+              </span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" data-delivery="Entrega Delivery (Manaus)" class="delivery-pill delivery-pill-active touch-target rounded-2xl border border-gray-200 bg-[#F8FAFC] text-[#171513] font-bold text-sm sm:text-base px-5 py-3.5 text-center transition cursor-pointer">
+                  Entrega Delivery em Manaus
+                </button>
+                <button type="button" data-delivery="Retirar na Loja (Parque das Laranjeiras)" class="delivery-pill touch-target rounded-2xl border border-gray-200 bg-[#F8FAFC] hover:border-[#A67C46] text-[#171513] font-bold text-sm sm:text-base px-5 py-3.5 text-center transition cursor-pointer">
+                  Retirar na Loja Física
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="client-name" class="block font-bold text-sm uppercase tracking-wider text-[#171513] mb-2">
+                  2. Seu nome
+                </label>
+                <input
+                  id="client-name"
+                  type="text"
+                  placeholder="Ex: Camila Souza"
+                  class="touch-target w-full rounded-xl border border-gray-300 bg-[#F8FAFC] focus:bg-white focus:border-[#171513] text-[#171513] text-base px-4 py-3 focus:outline-none transition"
+                />
+              </div>
+
+              <div id="bairro-wrapper">
+                <label for="client-bairro" class="block font-bold text-sm uppercase tracking-wider text-[#171513] mb-2">
+                  3. Seu bairro <span class="font-normal text-gray-500">(para calcular entrega)</span>
+                </label>
+                <input
+                  id="client-bairro"
+                  type="text"
+                  placeholder="Ex: Parque das Laranjeiras, Flores..."
+                  class="touch-target w-full rounded-xl border border-gray-300 bg-[#F8FAFC] focus:bg-white focus:border-[#171513] text-[#171513] text-base px-4 py-3 focus:outline-none transition"
+                />
+              </div>
+            </div>
+
+            <p id="bag-alert" class="hidden rounded-xl bg-red-50 border border-[#B84A39] text-[#B84A39] font-bold text-sm p-3.5" role="alert"></p>
+
+            <button
+              id="btn-send-reservation"
+              type="button"
+              class="btn-cta-primary w-full rounded-2xl uppercase tracking-wider text-base sm:text-lg py-4 px-6 flex items-center justify-center gap-3 cursor-pointer"
+            >
+              <span>Reservar Looks no WhatsApp</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barra Fixa Mobile -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-[#171513] text-white border-t border-white/15 px-4 py-3 shadow-2xl">
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <span id="mobile-bar-count" class="font-mono text-[11px] uppercase text-[#E5C28B] block">0 PEÇAS NA RESERVA</span>
+        <span id="mobile-bar-total" class="font-mono font-bold text-lg text-white">R$ 0,00</span>
+      </div>
+      <a href="#sacola-reserva" class="btn-cta-primary rounded-xl uppercase tracking-wider text-xs px-5 py-3 flex items-center justify-center gap-1.5">
+        <span>Finalizar Reserva</span>
+        <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cache.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "neth-fashion-lp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page de alta conversão e catálogo interativo da Neth Fashion (Manaus)",
+  "scripts": {
+    "test:evals": "node tests/evals.mjs",
+    "test:harness": "node tests/harness.mjs",
+    "test": "npm run test:evals && npm run test:harness",
+    "preview": "node scripts/preview.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}
